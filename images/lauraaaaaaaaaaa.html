@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nossa História | Para você 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #ffebeb;
+      --bg2: #6e0e33;
+      --accent: #ffffff;
+      --muted: #000000;
+      --card: rgb(252, 232, 232);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      padding:36px 20px;
+      text-align:center;
+    }
+    .logo{
+      font-family: 'Pacifico', cursive;
+      font-size:40px;
+      color:var(--accent);
+      letter-spacing:1px;
+    }
+    .subtitle{color:var(--muted); margin-top:6px}
+
+    .container{max-width:980px; margin:24px auto; padding:0 16px}
+
+    .card{
+      background:var(--card);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 6px 18px rgb(0, 0, 0);
+      margin-bottom:18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero{
+      display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .hero-text{flex:1; min-width:220px}
+    .hero-text h1{margin:0 0 8px 0; font-size:28px}
+    .hero-text p{margin:0;color:var(--muted)}
+    .heart{
+      width:110px; height:110px; border-radius:24px; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,#ffd4e2,#ffb6d5); box-shadow:0 10px 30px rgba(255,140,160,0.12);
+    }
+    .heart svg{width:60px; height:60px}
+
+    /* Gallery */
+    .gallery-grid{display:grid; grid-template-columns: repeat(3,1fr); gap:12px}
+    .photo-slot{position:relative; border-radius:12px; overflow:hidden; min-height:140px; background:linear-gradient(180deg,#fff,#ffeef6); display:flex; align-items:center; justify-content:center}
+    .photo-slot img{width:100%; height:100%; object-fit:cover; display:block}
+    .photo-label{position:absolute; left:8px; top:8px; background:rgba(255,255,255,0.7); padding:6px 10px; border-radius:999px; font-size:12px}
+
+    /* controls */
+    .controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    .btn{background:var(--accent); color:rgb(0, 0, 0); padding:8px 12px; border-radius:10px; border:0; cursor:pointer; font-weight:600}
+    .btn.ghost{background:transparent; color:var(--accent); border:1px solid rgba(255,140,160,0.25)}
+    .small{font-size:13px; padding:6px 8px}
+
+    /* responsivity */
+    @media (max-width:800px){
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .heart{width:88px; height:88px}
+    }
+    @media (max-width:480px){
+      .gallery-grid{grid-template-columns:1fr}
+    }
+
+    footer{opacity:0.9; text-align:center; color:var(--muted); font-size:13px; margin:24px 0}
+
+    /* uploader preview */
+    .uploader{display:flex; gap:8px; align-items:center}
+    input[type=file]{display:none}
+    .upload-label{cursor:pointer; padding:8px 12px; border-radius:10px; border:1px dashed rgba(200,100,140,0.3); background:rgba(255,255,255,0.6)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Nossa História 💕</div>
+    <div class="subtitle">Um site fofinho só pra nós </div>
+  </header>
+
+  <main class="container">
+    <section class="card hero">
+      <div class="hero-text">
+        <h1>Oi meu amor! ✨</h1>
+        <p>Esse site é para lembrar de memorias boas do nosso relacionamento.</p>
+        <div style="height:12px"></div>
+        <div class="controls">
+        </div>
+      </div>
+      <div class="heart">
+        <!-- little heart icon -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 21s-7.5-4.5-10-8.5S4.2 4 8.5 6.5C10.2 7.7 11.6 9.4 12 10c.4-.6 1.8-2.3 3.5-3.5C19.8 4 22 6 22 12.5 19.5 16.5 12 21 12 21z" fill="#fff" opacity="0.9"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">Galeria de Fotos</h3>
+      <p style="margin:6px 0 12px 0;color:var(--muted)">Clique em um slot para trocar a imagem.</p>
+
+      <div class="gallery-grid" id="gallery">
+        <div class="photo-slot" data-index="0">
+          <span class="photo-label">Foto 1</span>
+          <img src="images/photo1.jpg" alt="Foto 1">
+        </div>
+        <div class="photo-slot" data-index="1">
+          <span class="photo-label">Foto 2</span>
+          <img src="images/photo2.jpg" alt="Foto 2">
+        </div>
+        <div class="photo-slot" data-index="2">
+          <span class="photo-label">Foto 3</span>
+          <img src="images/photo3.jpg" alt="Foto 3">
+        </div>
+        <div class="photo-slot" data-index="3">
+          <span class="photo-label">Foto 4</span>
+          <img src="images/photo4.jpg" alt="Foto 4">
+        </div>
+        <div class="photo-slot" data-index="4">
+          <span class="photo-label">Foto 5</span>
+          <img src="images/photo5.jpg" alt="Foto 5">
+        </div>
+        <div class="photo-slot" data-index="5">
+          <span class="photo-label">Foto 6</span>
+          <img src="images/photo6.jpg" alt="Foto 6">
+        </div>
+        <div class="photo-slot" data-index="6">
+          <span class="photo-label">Foto 7</span>
+          <img src="images/photo7.jpg" alt="Foto 7">
+        </div>
+        <div class="photo-slot" data-index="7">
+          <span class="photo-label">Foto 8</span>
+          <img src="images/photo8.jpg" alt="Foto 8">
+        </div>
+        <div class="photo-slot" data-index="8">
+          <span class="photo-label">Foto 9</span>
+          <img src="images/photo9.jpg" alt="Foto 9">
+        </div>
+        <div class="photo-slot" data-index="9">
+          <span class="photo-label">Foto 10</span>
+          <img src="images/photo10.jpg" alt="Foto 10">
+        </div>
+        <div class="photo-slot" data-index="10">
+          <span class="photo-label">Foto 11</span>
+          <img src="images/photo11.jpg" alt="Foto 11">
+        </div>
+        <div class="photo-slot" data-index="11">
+          <span class="photo-label">Foto 12</span>
+          <img src="images/photo12.jpg" alt="Foto 12">
+        </div>
+        <div class="photo-slot" data-index="12">
+          <span class="photo-label">Foto 13</span>
+          <img src="images/photo13.jpg" alt="Foto 13">
+        </div>
+        <div class="photo-slot" data-index="13">
+          <span class="photo-label">Foto 14</span>
+          <img src="images/photo14.jpg" alt="Foto 14">
+        </div>
+        <div class="photo-slot" data-index="14">
+          <span class="photo-label">Foto 15</span>
+          <img src="images/photo15.jpg" alt="Foto 15">
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+      <div class="uploader">
+        <label class="upload-label" for="fileInput">Selecionar imagem para o slot ativo</label>
+        <input type="file" id="fileInput" accept="image/*">
+        <div style="flex:1"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">Mensagem Especial</h3>
+      <textarea id="message" rows="4" style="width:100%; border-radius:10px; padding:12px; border:1px solid rgba(0,0,0,0.06);">Coloque aqui uma mensagem especial para ela ❤️</textarea>
+      <div style="height:10px"></div>
+      <div style="text-align:right"><button class="btn small" id="saveMsg">Salvar mensagem</button></div>
+    </section>
+
+    <footer>Feito com carinho por mim 💖 :)</footer>
+  </main>
+
+  <script>
+    // Basic interactivity: click a slot to make it active, then choose file to preview.
+    const gallery = document.getElementById('gallery');
+    let activeSlot = null;
+    const fileInput = document.getElementById('fileInput');
+
+    gallery.querySelectorAll('.photo-slot').forEach(slot => {
+      slot.addEventListener('click', ()=>{
+        if(activeSlot) activeSlot.style.boxShadow = '';
+        activeSlot = slot;
+        activeSlot.style.boxShadow = '0 6px 18px rgba(255,140,160,0.18) inset';
+      });
+    });
+
+    fileInput.addEventListener('change', (ev)=>{
+      const file = ev.target.files[0];
+      if(!file) return;
+      if(!activeSlot){ alert('Clique em um slot de foto primeiro.'); return; }
+      const img = activeSlot.querySelector('img');
+      const reader = new FileReader();
+      reader.onload = ()=>{ img.src = reader.result };
+      reader.readAsDataURL(file);
+    });
+
+    // Save message to localStorage so it persists
+    const msgEl = document.getElementById('message');
+    const saveBtn = document.getElementById('saveMsg');
+    const savedMsg = localStorage.getItem('meuCantinhoMsg');
+    if(savedMsg) msgEl.value = savedMsg;
+    saveBtn.addEventListener('click', ()=>{
+      localStorage.setItem('meuCantinhoMsg', msgEl.value);
+      saveBtn.textContent = 'Salvo!';
+      setTimeout(()=> saveBtn.textContent = 'Salvar mensagem', 1200);
+    });
+
+    // Reset placeholders
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      const imgs = gallery.querySelectorAll('img');
+      imgs.forEach((img,i)=> img.src = `images/photo${i+1}.jpg`);
+      localStorage.removeItem('meuCantinhoMsg');
+      msgEl.value = 'Coloque aqui uma mensagem especial para ela ❤️';
+    });
+
+    // Download current HTML as a file (simple client-side export)
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const html = `<!doctype html>${document.documentElement.outerHTML}`;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'meu-cantinho.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // small: allow drag & drop into slot
+    gallery.addEventListener('dragover', e=> e.preventDefault());
+    gallery.addEventListener('drop', e=>{
+      e.preventDefault();
+      const slot = e.target.closest('.photo-slot');
+      if(!slot) return;
+      const file = e.dataTransfer.files[0];
+      if(!file) return;
+      const img = slot.querySelector('img');
+      const reader = new FileReader();
+      reader.onload = ()=> img.src = reader.result;
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+     
+</body>
+</html>
